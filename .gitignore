@@ -1,0 +1,29 @@
+```
+# Python compiled files
+*.pyc
+__pycache__/
+
+# Compressed files
+*.zst
+*.gz
+*.tar
+*.tgz
+*.bz2
+*.xz
+*.7z
+*.rar
+*.lz4
+*.lzh
+*.cab
+*.arj
+*.Z
+*.lz
+*.lzo
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
+
+# Test documents and metadata
+test_docs/
+```

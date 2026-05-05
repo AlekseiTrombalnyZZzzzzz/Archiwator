@@ -211,7 +211,7 @@ def compress_hybrid_office(
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
 def decompress_file(
-    src: str | Path, dst: Optional[str | Path] = None, verify: bool = True, delete_source: bool = False
+    src: str | Path, dst: Optional[str | Path] = None, verify: bool = True, delete_source: bool = True
 ) -> Dict[str, object]:
     src = Path(src).resolve()
     if not src.exists(): raise FileNotFoundError(f"Архив не найден: {src}")
@@ -300,15 +300,16 @@ def decompress_file(
         result["status"] = "ok"
         logger.info(f"🎉 Распаковано: {dst.resolve()} ({result['decompressed_size']:,}B) | Алгоритм: {final_algo.upper()}")
         
-        if delete_source and result["status"] == "ok" and result["checksum_match"]:
+        # Всегда удаляем исходный файл после успешной распаковки
+        if result["status"] == "ok":
             try:
                 src.unlink()
                 meta_path = src.with_suffix(src.suffix + ".meta.json")
-                if meta_path.exists(): meta_path.unlink()
+                if meta_path.exists(): 
+                    meta_path.unlink()
                 logger.info(f"🗑️ Исходный файл удалён: {src.name}")
-            except Exception as e: logger.warning(f"⚠️ Не удалось удалить исходник: {e}")
-        elif delete_source:
-            logger.warning("🚫 Исходный файл сохранён: верификация не пройдена или ошибка.")
+            except Exception as e: 
+                logger.warning(f"⚠️ Не удалось удалить исходник: {e}")
             
     except Exception as e:
         logger.error(f"💥 Ошибка распаковки: {e}")
